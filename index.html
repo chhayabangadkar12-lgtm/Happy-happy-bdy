@@ -1,1 +1,145 @@
-file has complete html code
+<!-- file has complete html code -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            background: linear-gradient(135deg,
+                #ff758c, #ff7eb3, #a18cd1);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 35px 25px;
+            border-radius: 25px;
+            width: 320px;
+            box-shadow: 0 10px 30px #0004;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 35px;
+            animation: glow 1s infinite alternate;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .cake {
+            font-size: 85px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .balloon {
+            font-size: 40px;
+            animation: float 2s infinite alternate;
+        }
+
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @keyframes glow {
+            to { text-shadow: 0 0 20px pink; }
+        }
+
+        @keyframes bounce {
+            to { transform: translateY(-12px); }
+        }
+
+        @keyframes float {
+            to { transform: translateY(-20px); }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 25px;
+            animation: rise 6s linear infinite;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="balloon">🎈 🎉 🎈</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2>Dear [Name] ❤️</h2>
+
+    <div class="cake">🎂</div>
+
+    <p>
+        May your birthday bring you
+        endless happiness, beautiful memories,
+        unlimited love and success.
+        May all your dreams come true!
+    </p>
+
+    <h2>Keep Smiling! 💖</h2>
+
+    <div class="balloon">🎁 🥳 🎊</div>
+
+    <button onclick="surprise()">
+        Click for Surprise 🎁
+    </button>
+
+    <h3 id="message"></h3>
+
+</div>
+
+<script>
+    function surprise() {
+        document.getElementById("message").innerHTML =
+        "❤️ You are Special! Happy Birthday! ❤️";
+        alert("🎉 Wishing you a wonderful year ahead! 🎂");
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>

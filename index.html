@@ -3,90 +3,144 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Birthday Surprise ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff6b9a">
+<title>A Special Birthday Surprise ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 20px 10px;
+  padding: 20px 12px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
   text-align: center;
-  background: linear-gradient(135deg,#ff758c,#ffb3c6,#a18cd1);
+  background: linear-gradient(
+    135deg, #ff758c, #ffb3c6, #c9a4e8
+  );
+  overflow-x: hidden;
 }
 
 .card {
   width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 25px 20px;
-  border-radius: 25px;
-  box-shadow: 0 10px 30px #0003;
+  max-width: 440px;
+  padding: 28px 20px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 28px;
+  box-shadow: 0 12px 35px #7a174b44;
+  position: relative;
+  z-index: 2;
 }
 
-h1 { color: #ed3e83; }
-h2 { color: #8e44ad; }
+h1 {
+  color: #e83e80;
+  font-size: 32px;
+}
+
+h2 {
+  color: #a04491;
+}
+
+p {
+  color: #624b5b;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.decor {
+  font-size: 32px;
+  margin: 12px;
+}
+
+.cake {
+  font-size: 80px;
+  animation: bounce 1s infinite alternate;
+}
 
 input {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin: 10px 0;
-  border: 2px solid pink;
-  border-radius: 12px;
+  border: 2px solid #f3a0bf;
+  border-radius: 13px;
   font-size: 16px;
+  background: #fff8fb;
+}
+
+input[type="file"] {
+  font-size: 13px;
 }
 
 button {
-  background: #ed3e83;
-  color: white;
-  padding: 13px 20px;
-  margin: 8px 3px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
   border: none;
   border-radius: 25px;
+  background: #e83e80;
+  color: white;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-.whatsapp { background: #20b45a; }
+button:active {
+  transform: scale(.97);
+}
 
-.cake {
-  font-size: 75px;
-  animation: bounce 1s infinite alternate;
+.whatsapp {
+  background: #20ae5a;
+}
+
+.reset {
+  background: #9c55aa;
 }
 
 .photo {
   width: 190px;
   height: 190px;
-  border-radius: 50%;
   object-fit: cover;
-  border: 6px solid pink;
+  border-radius: 50%;
+  border: 6px solid #f3a0bf;
+  box-shadow: 0 5px 20px #e83e8066;
   margin: 15px auto;
 }
 
-#result { display: none; }
+#result {
+  display: none;
+}
 
 .heart {
   position: fixed;
-  bottom: -30px;
-  animation: float 6s linear infinite;
+  bottom: -40px;
   pointer-events: none;
+  z-index: 1;
+  animation: floatUp 7s linear forwards;
 }
 
 @keyframes bounce {
-  to { transform: translateY(-12px); }
+  to {
+    transform: translateY(-12px);
+  }
 }
 
-@keyframes float {
+@keyframes floatUp {
   to {
-    transform: translateY(-110vh);
+    transform: translateY(-110vh) rotate(30deg);
     opacity: 0;
   }
+}
+
+.footer {
+  color: #a04491;
+  font-size: 13px;
+  margin-top: 20px;
 }
 </style>
 </head>
@@ -95,81 +149,118 @@ button {
 
 <div class="card">
 
-<div style="font-size:35px">🎈🎉🎈</div>
+  <div class="decor">🌹 💕 🌹</div>
 
-<h1>Birthday Surprise! 🎂</h1>
+  <h1>A Special Birthday Surprise!</h1>
 
-<div id="entry">
+  <div class="cake">🎂</div>
 
-<p>Let's create a special birthday surprise! ❤️</p>
+  <!-- NAME AND PHOTO FORM -->
 
-<input type="text" id="name"
-placeholder="Enter Birthday Person's Name">
+  <section id="entry">
 
-<p><b>Upload Birthday Person's Photo 📸</b></p>
+    <h2>Let's Make a Wish! ❤️</h2>
 
-<input type="file" id="photo"
-accept="image/*">
+    <p>
+      Someone special deserves something beautiful.
+      Enter their name and upload their lovely photo!
+    </p>
 
-<button onclick="createWish()">
-Create Birthday Surprise 🎁
-</button>
+    <input
+      type="text"
+      id="personName"
+      placeholder="Enter Birthday Person's Name"
+      maxlength="40"
+    >
+
+    <p><b>Upload Birthday Photo 📸</b></p>
+
+    <input
+      type="file"
+      id="personPhoto"
+      accept="image/*"
+    >
+
+    <button onclick="createWish()">
+      Open Your Birthday Surprise 🎁
+    </button>
+
+  </section>
+
+
+  <!-- BIRTHDAY RESULT -->
+
+  <section id="result">
+
+    <h1>Happy Birthday! 🎉</h1>
+
+    <img
+      id="birthdayImage"
+      class="photo"
+      alt="Birthday person"
+    >
+
+    <h2 id="birthdayName"></h2>
+
+    <div class="decor">💖 🌹 💖</div>
+
+    <p>
+      On your special day, may your life bloom
+      like beautiful roses and shine brighter
+      than all the stars.
+    </p>
+
+    <p>
+      May every moment bring you happiness,
+      every dream become reality, and every
+      day be filled with love and laughter.
+    </p>
+
+    <h2>Stay Happy, Stay Blessed! ❤️</h2>
+
+    <div class="cake">🎂</div>
+
+    <div class="decor">🎈 🎁 🥳 🎈</div>
+
+    <button class="whatsapp" onclick="shareWish()">
+      Share Birthday Wishes on WhatsApp 💚
+    </button>
+
+    <button class="reset" onclick="resetWish()">
+      Create Another Birthday Wish
+    </button>
+
+  </section>
+
+  <div class="footer">
+    Made with endless love ❤️
+  </div>
 
 </div>
 
-<div id="result">
-
-<h1>Happy Birthday! 🎉</h1>
-
-<img id="displayPhoto" class="photo"
-alt="Birthday person's photo">
-
-<h2 id="displayName"></h2>
-
-<div class="cake">🎂</div>
-
-<p>
-May your special day be filled with
-happiness, love, laughter and beautiful memories.
-May all your dreams come true!
-</p>
-
-<h2>Stay Blessed & Keep Smiling! ❤️</h2>
-
-<div style="font-size:35px">🎁🥳🎈</div>
-
-<button class="whatsapp" onclick="shareWish()">
-Share on WhatsApp 💚
-</button>
-
-<br>
-
-<button onclick="resetPage()">
-Create Another Wish
-</button>
-
-</div>
-
-</div>
 
 <script>
 
-let personName = "";
-let photoData = "";
+let selectedName = "";
+let selectedPhoto = "";
 
 function createWish() {
 
-  personName = document.getElementById("name").value.trim();
+  const name = document
+    .getElementById("personName")
+    .value.trim();
 
-  const file = document.getElementById("photo").files[0];
+  const file = document
+    .getElementById("personPhoto")
+    .files[0];
 
-  if (!personName) {
-    alert("Please enter the person's name!");
+  if (!name) {
+    alert("Please enter the birthday person's name ❤️");
     return;
   }
 
   if (!file) {
-    alert("Please upload a photo!");
+    alert("Please upload a birthday photo 📸");
     return;
   }
 
@@ -179,21 +270,22 @@ function createWish() {
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    alert("Please select an image smaller than 5 MB.");
+    alert("Please select a photo smaller than 5 MB.");
     return;
   }
 
   const reader = new FileReader();
 
-  reader.onload = function(e) {
+  reader.onload = function(event) {
 
-    photoData = e.target.result;
+    selectedName = name;
+    selectedPhoto = event.target.result;
 
-    document.getElementById("displayName").innerText =
-      "Dear " + personName + " ❤️";
+    document.getElementById("birthdayName")
+      .textContent = "Dear " + selectedName + " ❤️";
 
-    document.getElementById("displayPhoto").src =
-      photoData;
+    document.getElementById("birthdayImage").src =
+      selectedPhoto;
 
     document.getElementById("entry").style.display =
       "none";
@@ -203,59 +295,95 @@ function createWish() {
 
     createHearts();
 
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  };
+
+  reader.onerror = function() {
+    alert("Unable to read this photo. Please try another.");
   };
 
   reader.readAsDataURL(file);
+
 }
+
 
 function shareWish() {
 
-  // A photo uploaded on one phone is not automatically
-  // accessible through a link on another phone.
-  // Upload the photo to a public image hosting service
-  // before creating a shareable image URL.
-
-  const baseURL = window.location.origin +
-                  window.location.pathname;
-
-  const shareURL = baseURL +
-      "?name=" + encodeURIComponent(personName);
+  const website =
+    window.location.origin +
+    window.location.pathname;
 
   const message =
-    "🎂 Happy Birthday " + personName +
-    "! ❤️ Open your special birthday surprise: " +
-    shareURL;
+    "🌹❤️ A Special Birthday Surprise! ❤️🌹\n\n" +
+    "Happy Birthday " + selectedName + "! 🎂\n\n" +
+    "May your life always be filled with happiness, " +
+    "love and beautiful memories.\n\n" +
+    "Open this birthday surprise:\n" + website +
+    "\n\nWith lots of love! 💖";
 
-  window.open(
+  const whatsappURL =
     "https://wa.me/?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
 
 }
 
-function resetPage() {
-  window.location.href =
-    window.location.origin + window.location.pathname;
+
+function resetWish() {
+
+  selectedName = "";
+  selectedPhoto = "";
+
+  document.getElementById("personName").value = "";
+  document.getElementById("personPhoto").value = "";
+
+  document.getElementById("result").style.display =
+    "none";
+
+  document.getElementById("entry").style.display =
+    "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
+
 
 function createHearts() {
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 25; i++) {
 
-    let heart = document.createElement("div");
+    const heart = document.createElement("div");
 
     heart.className = "heart";
-    heart.innerHTML = "❤️";
 
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDelay = Math.random() * 5 + "s";
+    heart.textContent =
+      ["❤️", "💕", "💖", "🌹", "✨"][i % 5];
+
+    heart.style.left =
+      Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (18 + Math.random() * 20) + "px";
+
+    heart.style.animationDelay =
+      Math.random() * 4 + "s";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 7000);
+    setTimeout(() => {
+      heart.remove();
+    }, 8000);
 
   }
+
 }
 
 </script>

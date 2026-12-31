@@ -1,100 +1,169 @@
 <!-- file has complete html code -->
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personalised Birthday Wishes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Surprise ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;font-family:Arial,sans-serif;text-align:center;background:linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);overflow-x:hidden}
-.container{z-index:2;width:min(440px,100%);padding:32px 25px;background:rgba(255,255,255,.96);border-radius:25px;box-shadow:0 12px 35px #0003}
-.balloons{font-size:38px;animation:float 2s ease-in-out infinite alternate}
-h1{color:#ff1493;font-size:clamp(30px,8vw,38px);animation:glow 1.2s infinite alternate}
-h2{color:#8e44ad}
-.cake{font-size:82px;margin:12px 0;animation:bounce 1s infinite alternate}
-p{color:#555;font-size:17px;line-height:1.6}
-label{display:block;color:#663366;font-weight:bold;margin:20px 0 8px}
-input{width:100%;padding:13px;border:2px solid #f3a1c4;border-radius:12px;font-size:16px;text-align:center}
-button{margin-top:13px;background:#ff1493;color:white;border:0;padding:13px 22px;border-radius:25px;font-size:16px;cursor:pointer}
-button:hover{background:#d90b78}
-#greeting{display:none;margin-top:20px}
-#errorMessage{color:#c62828;min-height:20px;font-size:14px}
-.heart{position:fixed;bottom:-35px;z-index:1;pointer-events:none;animation:rise 6s linear forwards}
-@keyframes glow{to{text-shadow:0 0 18px #ff9ac7}}
-@keyframes bounce{to{transform:translateY(-10px)}}
-@keyframes float{to{transform:translateY(-12px)}}
-@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg,#ff758c,#ffb3c6,#b8a1ff);
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 10px 30px #0003;
+}
+h1 { color: #ed3e83; }
+h2 { color: #8d48a8; }
+input {
+  padding: 13px;
+  width: 85%;
+  border: 2px solid pink;
+  border-radius: 12px;
+  font-size: 17px;
+  text-align: center;
+}
+button {
+  padding: 13px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  background: #ed3e83;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cake {
+  font-size: 75px;
+  animation: bounce 1s infinite alternate;
+}
+#result { display: none; }
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
 </style>
 </head>
+
 <body>
-<main class="container">
-  <div class="balloons">🎈 🎉 🎈</div>
-  <h1>Birthday Wishes Just for You!</h1>
-  <div class="cake">🎂</div>
-  <p>Someone special deserves a special wish. Enter their name below!</p>
+<div class="card">
 
-  <form id="birthdayForm">
-    <label for="personName">Who is celebrating today? 💖</label>
-    <input type="text" id="personName" placeholder="Enter their name" maxlength="40" autocomplete="name" required>
-    <div class="error" id="errorMessage" aria-live="polite"></div>
-    <button type="submit">Create Birthday Wishes 🎁</button>
-  </form>
+<h1>🎉 Birthday Wishes 🎉</h1>
+<div class="cake">🎂</div>
 
-  <section id="greeting" aria-live="polite">
-    <h2 id="personalGreeting"></h2>
-    <p>May your birthday bring you endless happiness, beautiful memories, unlimited love and success. May all your dreams come true!</p>
-    <h2>Keep Smiling! 💖</h2>
-    <div class="balloons">🎁 🥳 🎊</div>
-    <button type="button" id="againButton">Wish Someone Else 🎂</button>
-  </section>
-</main>
+<div id="entry">
+  <h2>Someone Special! ❤️</h2>
+  <p>Enter your name to unlock your birthday surprise!</p>
+
+  <input id="name" placeholder="Enter Your Name" required>
+  <br>
+  <button onclick="celebrate()">Celebrate 🎁</button>
+</div>
+
+<div id="result">
+  <h1>Happy Birthday! 🎂</h1>
+  <h2 id="person"></h2>
+
+  <p>
+    May your birthday bring endless happiness,
+    beautiful memories, unlimited love and success.
+    May all your dreams come true! ❤️
+  </p>
+
+  <h2>Keep Smiling! 💖</h2>
+
+  <div class="cake">🎁 🥳 🎈</div>
+
+  <button onclick="shareWhatsApp()">
+    Share on WhatsApp 💚
+  </button>
+
+  <br>
+
+  <button onclick="resetPage()">
+    Wish Someone Else 🎂
+  </button>
+</div>
+
+</div>
 
 <script>
-const form = document.getElementById("birthdayForm");
-const nameInput = document.getElementById("personName");
-const greeting = document.getElementById("greeting");
-const personalGreeting = document.getElementById("personalGreeting");
-const errorMessage = document.getElementById("errorMessage");
+let birthdayName = "";
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
-  const name = nameInput.value.trim();
+function celebrate() {
+  birthdayName = document.getElementById("name").value.trim();
 
-  if (!name) {
-    errorMessage.textContent = "Please enter a name to create the birthday wish.";
-    nameInput.focus();
+  if (!birthdayName) {
+    alert("Please enter your name ❤️");
     return;
   }
 
-  errorMessage.textContent = "";
-  personalGreeting.textContent = "Happy Birthday, " + name + "! ❤️";
-  form.style.display = "none";
-  greeting.style.display = "block";
-  createHearts();
-});
+  document.getElementById("entry").style.display = "none";
+  document.getElementById("result").style.display = "block";
 
-document.getElementById("againButton").addEventListener("click", function() {
-  greeting.style.display = "none";
-  form.style.display = "block";
-  nameInput.value = "";
-  nameInput.focus();
-});
+  document.getElementById("person").innerText =
+    "Dear " + birthdayName + " ❤️";
 
-function createHearts() {
-  for (let i = 0; i < 24; i++) {
-    const heart = document.createElement("span");
-    heart.className = "heart";
-    heart.textContent = ["❤️", "💖", "💕", "💗"][i % 4];
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (18 + Math.random() * 18) + "px";
-    heart.style.animationDelay = (Math.random() * 2) + "s";
-    document.body.appendChild(heart);
-    heart.addEventListener("animationend", () => heart.remove());
-  }
+  // Create a personalised website link
+  let url = new URL(window.location.href);
+  url.searchParams.set("name", birthdayName);
+
+  history.replaceState({}, "", url);
 }
+
+function shareWhatsApp() {
+  let url = new URL(window.location.href);
+  url.searchParams.set("name", birthdayName);
+
+  let message =
+    "🎂 Happy Birthday " + birthdayName +
+    "! ❤️ Open your special birthday surprise: " +
+    url.toString();
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function resetPage() {
+  let url = new URL(window.location.href);
+  url.searchParams.delete("name");
+  history.replaceState({}, "", url);
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("entry").style.display = "block";
+  document.getElementById("name").value = "";
+}
+
+// Automatically show birthday wishes if name is in the link
+window.onload = function() {
+  let params = new URLSearchParams(window.location.search);
+  let name = params.get("name");
+
+  if (name) {
+    birthdayName = name;
+    document.getElementById("entry").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("person").innerText =
+      "Dear " + name + " ❤️";
+  }
+};
 </script>
+
 </body>
 </html>
-
